@@ -1,0 +1,151 @@
+:root{
+    --rows: 7;
+    --columns: 8;
+    --lado-cuadrado-h: calc(var(--heigth) / var(--rows));
+    --lado-cuadrado-w: calc(var(--width) / var(--columns));
+    --radio-circulo-h: calc(var(--lado-cuadrado-h) -3vh);;
+    --radio-circulo-w: calc(var(--lado-cuadrado-w) -3vh); ;
+
+}
+#boardContainer{
+    height: 100%;
+    width: 100%;
+}
+#tablero {
+    display: grid;
+    grid-template-columns: 2fr 3fr 2fr;
+    grid-template-rows: 0.5fr 10fr 1fr;
+    grid-template-areas:
+    "header header header"
+    "infoplayer1 board infoplayer2"
+    "menu menu menu";
+    
+}
+#boardheader{
+    grid-area: header;
+    text-align: center;
+
+    /*background-color: aqua;*/
+    background-image: url("/imgs/logo.png");
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center;
+}
+.imagenPlayer {
+    box-sizing: border-box;
+    padding: 1vw;
+
+}
+.imagenPlayer img{
+    object-fit: scale-down;
+    display: inline;
+    max-height: 150px;
+}
+
+#infoPlayer2 {
+    grid-area: infoplayer2;
+    width:380px;
+    height: 100%;
+    box-sizing: border-box;
+    text-align: right;
+    justify-content: right;
+}
+#infoPlayer1{
+    grid-area: infoplayer1;
+    width:380px;
+    height: 100%;
+    box-sizing: border-box;
+    text-align: left;
+    justify-content: left;
+}
+
+#goBoardMenu{
+    grid-area: menu;
+    width: 100%;
+    display: flex
+;
+    flex-direction: row;
+    justify-content: space-around;
+
+
+}
+#board{
+    grid-area: board;
+    width: 100%;
+    height: 100%;
+    background-color: blue;
+    border: 5px solid navy;
+}
+
+.row {
+    display: flex;
+    justify-content: center;
+    height: var(--lado-cuadrado-h);
+    width: 100%;
+    box-sizing: border-box;
+    background-color: blue;
+}
+#resetBoard, #printBoard, #evalBoard{
+    font-size: 24px; /* Texto grande */
+    margin-top: 10px;
+    padding: 10px 30px; /* Más espacio dentro del botón */
+    border: none;
+    /*box-sizing: border-box;
+    margin: 1vh;*/
+    border-radius: 10px;
+    background-color: #007bff;
+    color: white;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+#resetBoard{
+    background-color: #007bff;
+}
+#printBoard{
+    background-color: #28a745;
+}
+#evalBoard{
+    background-color: #ffc107;
+}
+.cell {
+    height: 70px;
+    width: 70px;
+    margin: 5px;
+    border: 4px solid navy;
+    border-radius: 50%;
+    background-color: aqua;
+}
+
+.circle {
+
+    height: 100%; /*min(var(--radio-circulo-h), var(--radio-circulo-w));*/
+    box-sizing: content-box;
+    border-radius: 50%;
+   /* margin: 0.5vh;*/
+
+}
+/*
+.circle_start {
+    position: relative;
+    top: calc(  var(--heigth));
+    left: -200px;
+    background-color: green;
+    transition: top 4s;
+}*/
+
+.circle_playerOne, .circle_playerTwo {
+    /* background-color: yellow;*/
+     background-size: cover;
+    border:1px solid gray;
+   /* background-color: white;
+    border-radius: 50%;*/
+}
+.circle_playerOne{
+    background-color:black;
+}
+.circle_playerTwo{
+    background-color: white;
+}
+.red{
+   /* border: 2px solid red;*/
+}

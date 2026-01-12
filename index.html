@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conecta Cuatro</title>
+    <link rel="stylesheet" href="./css/estilos.css">
+    <link rel="stylesheet" href="./css/opciones.css">
+    <link rel="stylesheet" href="./css/tablero.css">
+
+    <!--links a los js  --> 
+    <script src="js/escena.js"></script>
+    <script src="js/intro.js"></script>
+    <script src="js/opciones.js"></script>
+    <script src="js/tablero.js"></script>
+    <script src="js/fin.js"></script>
+    <script src="js/juego.js"></script>
+    <script>
+        var game = null
+        function iniciar(){
+            game=new Juego(".juego-dam");
+        }
+    </script>
+    
+
+</head>
+
+<body onload="iniciar()">
+    <main class="juego-dam">
+        <div class="escena activa" id="intro">
+            <audio controls class="song">
+                <source src="./sonidos/01. YA CYBER SLEUTH.mp3" type="audio/mpeg"> 
+            </audio>
+            <svg width="90vw" height="89vh" xmlns="http://www.w3.org/2000/svg" id="introsvg">
+                <rect width="100%" height="100%" fill="none" />
+                <text x="50%" y="100" font-size="58" fill="red" id="gointro" text-anchor="middle">
+                    Conecta 4
+                </text>
+                <text x="70%" y="500" id="boton_scene1_toscene2" class="escena1aescena2" font-size="22" fill="orange" text-anchor="middle">
+                    Siguiente
+            </text>
+            </svg>
+        </div>
+        <div class="escena" id="config">
+            <audio loop class="song">
+
+                <source src="./sonidos/32.The Biggest Dreamer (Jikai Yokoku).mp3" type="audio/mpeg">
+            </audio>
+            <div>
+                <div id="configheader">
+
+                </div>
+                <div id="configplayer1">
+                    <div class="confignombre">
+                        <label for="fieldname1">
+
+                            <p>Nombre jugador 1</p>
+                        </label>
+                        <input type="text" name="fieldname1" id="fieldname1">
+
+                    </div>
+                    <div id="imageList1"></div>
+                </div>
+                <div id="configplayer2">
+                    <div class="confignombre">
+                        <label for="fieldName2">
+                            <p>Nombre jugador 2</p>
+                        </label>
+                        <input type ="text" name="fieldname2" id="fieldName2">
+
+                    </div>
+                    <div id="imageList2"></div>
+                </div>
+                <div id="configfooter">
+                    <button id="buttonAceptarConfiguracion">Aceptar</button>
+                    <button id="buttonResetConfiguracion">Reset</button>
+                </div>
+            </div>
+        </div>
+        <div class="escena" id="tablero">
+            <div id="tablero">
+                <div id="boardheather">
+                    <audio class="song">
+
+                        <source src="./sonidos/3.mp3" type="audio/mpeg">
+                    </audio>
+                </div>
+                <div id="board"></div>
+                <div id="infoPlayer1">
+                    <div class="nombrePlayer">
+                        texto 1
+                    </div>
+                    <div class="imagenPlayer">
+                        <img src="./imgs/musculman.jpg"/>
+                    </div>
+                    <div class="scorePlayer">
+                        0
+                    </div>
+                </div>
+                <div id="infoPlayer2">
+                    <div class="nombrePlayer">
+                        texto 1
+                    </div>
+                    <div class="imagenPlayer">
+                        <img src="./imgs/musculman.jpg"/>
+                    </div>
+                    <div class="scorePlayer">
+                        0
+                    </div>
+                    
+                </div>
+                <div id="goBoardMenu">
+                    <button id="resetBoard">Reset</button>
+                    <button id="printBoard">Imprimir</button>
+                    <button id="evalBoard">Evaluar</button>
+                </div>
+            </div>
+            
+
+
+            
+        </div>
+        <div class="escena" id="final">
+            <audio class="song">
+
+                <source src="./sonidos/33. Victory.mp3" type="audio/mpeg">
+
+            </audio>
+            <svg width="90vw" height="89vh" viewBox="0 0 100vw 100vh" xmlns="http://www.w3.org/2000/svg" id="end">
+                <rect width="100%" height="100%" fill="#000000"/>
+                <text x="50%" y="100" font-size="50" font-weight="bold" fill="black" text-anchor="middle">GO</text>
+                <text x="50%" y="15%" font-size="10%" font-weight="bold" fill="black" text-anchor="middle">GO</text>
+                
+    
+    
+                <text x="50%" y="650" id="boton_scene4_toscene1" class="scene1toscene2" font-size="20"
+                      text-anchor="middle">Fin del juego
+                </text>
+            </svg>
+        </div>
+    
+    </main>
+
+
+</body>
+
+</html>

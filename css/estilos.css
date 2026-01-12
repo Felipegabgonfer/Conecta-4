@@ -1,0 +1,41 @@
+:root{
+    --width: 90vw;
+    --heigth: 90vh;
+    font-size: 40px;
+    color: #FFA500;
+    text-shadow: 3px 2px 0px #000, 6px 6px 5px rgba(0, 0, 0, 0.5);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+.juego-dam{
+    width: max(var(--width),700px);
+    height: var(--heigth);
+    min-width: 700px;
+    min-height: 600px;
+    border: 1px solid black;
+    margin: 0 auto;
+    font-size: 1.5em;
+    background-color: aqua;
+}
+.escena1aescena2:hover {
+    cursor: grab;
+}
+.escena1aescena2 {
+    text-shadow: none;
+}
+
+
+.escena{
+    width: max(var(--width),700px);
+    height: var(--heigth);
+    visibility: hidden;
+    display: none;
+}
+.activa {
+    visibility: visible;
+    display: block;
+}
+
+#final {
+    background-color: gray;
+}
